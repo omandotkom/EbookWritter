@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EbookWritter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">📚</div>
+      <h1>EbookWritter</h1>
+      <p class="subtitle">Tulis Ebook ke Google Docs dengan AI</p>
+    </div>
+
+    <div id="step-config" class="step active">
+      <label for="apiKey">OpenAI API Key:</label>
+      <input type="password" id="apiKey" placeholder="sk-...">
+      <small class="help-text">API key disimpan lokal di browser Anda</small>
+      
+      <label for="model">Model AI:</label>
+      <select id="model">
+        <option value="gpt-4o-mini">GPT-4o Mini (Cepat & Murah)</option>
+        <option value="gpt-4o">GPT-4o (Lebih Baik)</option>
+        <option value="gpt-4-turbo">GPT-4 Turbo</option>
+        <option value="gpt-3.5-turbo">GPT-3.5 Turbo (Paling Murah)</option>
+      </select>
+
+      <button id="btn-save-config" class="btn-primary">💾 Simpan & Lanjut</button>
+    </div>
+
+    <div id="step-theme" class="step">
+      <label for="theme">Tema Ebook:</label>
+      <input type="text" id="theme" placeholder="Contoh: Panduan Belajar Python untuk Pemula">
+      
+      <label for="language">Bahasa:</label>
+      <select id="language">
+        <option value="Indonesia" selected>Indonesia</option>
+        <option value="English">English</option>
+      </select>
+
+      <label for="chapters">Jumlah Bab:</label>
+      <input type="number" id="chapters" min="1" max="20" value="5">
+      
+      <label for="style">Gaya Penulisan:</label>
+      <select id="style">
+        <option value="formal">Formal</option>
+        <option value="casual" selected>Santai</option>
+        <option value="academic">Akademis</option>
+        <option value="storytelling">Storytelling</option>
+      </select>
+
+      <button id="btn-generate" class="btn-primary">✨ Generate Ebook dengan AI</button>
+      <button id="btn-test" class="btn-test">🧪 Test Tulis ke Docs</button>
+      <button id="btn-change-key" class="btn-link">Ganti API Key</button>
+    </div>
+
+    <div id="step-progress" class="step">
+      <div class="progress-container">
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <p id="progress-text">Menggenerate konten...</p>
+        <p id="progress-detail" class="detail"></p>
+      </div>
+      <button id="btn-cancel" class="btn-secondary">Batalkan</button>
+    </div>
+
+    <div id="step-done" class="step">
+      <div class="success-icon">✅</div>
+      <h2>Selesai!</h2>
+      <p>Ebook berhasil ditulis ke Google Docs.</p>
+      <button id="btn-new" class="btn-primary">📝 Tulis Ebook Baru</button>
+    </div>
+
+    <div id="error-message" class="error" style="display:none;"></div>
+    
+    <div class="footer">
+      <p>Didukung oleh OpenAI API</p>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
